@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81
+    );
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    padding:45px;
+    border-radius:25px;
+    color:#f8fafc;
+    box-shadow:0 0 40px rgba(99,102,241,0.3);
+    border:1px solid rgba(255,255,255,0.15);
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    font-size:2.8rem;
+    margin-bottom:25px;
+    color:#c7d2fe;
+    text-shadow:0 0 15px rgba(199,210,254,.5);
+}
+
+p{
+    font-size:1.15rem;
+    line-height:1.9;
+    color:#e2e8f0;
+}
+
+.quote{
+    margin-top:30px;
+    font-size:1.5rem;
+    font-weight:700;
+    color:#fcd34d;
+}
+
+.closing-line{
+    margin-top:30px;
+    font-size:1.15rem;
+    color:#c7d2fe;
+    font-style:italic;
+
+    opacity:0;
+    transform:translateY(15px);
+
+    animation:fadeInUp 2s ease forwards;
+    animation-delay:5s;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:0.95rem;
+    color:#cbd5e1;
+}
+
+.star{
+    position:absolute;
+    color:white;
+    opacity:0.6;
+    animation:float 10s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+    }
+    100%{
+        transform:translateY(-120px);
+    }
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="title"></h1>
+
+    <p>
+        I don't know what you're going through right now, but keep your head up.
+
+        <br><br>
+
+        Don't give up on yourself. Keep working hard, keep believing, and keep hoping for the best. Tough times don't last forever.
+
+        <br><br>
+
+        Every small step forward matters, even if it doesn't feel like it today.
+
+        <br><br>
+
+        If you're a Christian, remember to pray. Sometimes the strength you need comes from trusting God and taking one step at a time.
+
+        <br><br>
+
+        You've made it this far. Keep going.
+    </p>
+
+    <div class="quote">
+        ⭐ Better Days Are Ahead ⭐
+    </div>
+
+    <div class="closing-line">
+        And if nobody told you today... I'm proud of you. 💙
+    </div>
+
+    <div class="footer">
+        A simple reminder that you matter.
+    </div>
+
+</div>
+
+<script>
+const text = "A Message For You 💙";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("title").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 90);
+    }
+}
+
+typeWriter();
+
+function createStar() {
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+    star.innerHTML = ["✦","✧","⭐"][Math.floor(Math.random()*3)];
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 10000);
+}
+
+setInterval(createStar, 500);
+</script>
+
+</body>
+</html>
